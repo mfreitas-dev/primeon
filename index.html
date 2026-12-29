@@ -246,6 +246,29 @@
     /* Carrosseis de serviço começam parados e só giram quando aparecem na tela */
     .esteira ul { animation-play-state: paused; }
     .esteira.visivel:not(:hover):not(:active):not(:focus-within) ul { animation-play-state: running; }
+
+    /* ========== SETAS DO CARROSSEL PRINCIPAL ========== */
+    .seta { width: 46px; height: 110px; top: calc(50% - 55px); border-radius: 14px; }
+
+    /* ========== SETAS DOS CARROSSEIS DE SERVIÇO ========== */
+    .controles { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    .controles button { width: 56px; height: 48px; border: 2px solid var(--preto); border-radius: 12px; background: var(--branco); color: var(--preto); font-size: 22px; transition: background .2s; }
+    .controles button:hover { background: var(--dourado); }
+
+    /* ========== FOTO DE FUNDO NOS CARDS ========== */
+    :root { --opacidade-foto: 0.45; } /* 0 = invisível, 1 = foto normal */
+    .area li { position: relative; isolation: isolate; overflow: hidden; }
+    .card-foto {
+      position: absolute;
+      inset: 0;
+      z-index: -1; /* fica atrás do texto e do botão */
+      aspect-ratio: auto;
+      margin: 0;
+      place-items: start end;
+      background: transparent;
+    }
+    .card-foto img { opacity: var(--opacidade-foto); }
+    .card-foto span { padding: 10px 12px; } /* nome do arquivo, só aparece sem a foto */
   </style>
 </head>
 
@@ -275,7 +298,7 @@
       <!-- Slide 1 -->
       <article class="slide slide-1">
         <div class="mosaico" aria-hidden="true"></div>
-        <img class="fundo" src="fotos/slide-1.jpeg" alt="" onerror="this.remove()">
+        <img class="fundo" src="fotos/slide-1.webp" alt="" onerror="this.remove()">
         <div class="slide-texto">
           <h2>Comércio de <em>Tecnologia</em></h2>
           <p>Equipamentos e suprimentos para a sua empresa.</p>
@@ -286,7 +309,7 @@
       <!-- Slide 2 -->
       <article class="slide slide-2">
         <div class="mosaico" aria-hidden="true"></div>
-        <img class="fundo" src="fotos/slide-2.jpeg" alt="" onerror="this.remove()">
+        <img class="fundo" src="fotos/slide-2.webp" alt="" onerror="this.remove()">
         <div class="slide-texto">
           <h2>Locação e <em>Comodato</em></h2>
           <p>Equipamentos de informática sem precisar comprar.</p>
@@ -297,7 +320,7 @@
       <!-- Slide 3 -->
       <article class="slide slide-3">
         <div class="mosaico" aria-hidden="true"></div>
-        <img class="fundo" src="fotos/slide-3.jpeg" alt="" onerror="this.remove()">
+        <img class="fundo" src="fotos/slide-3.webp" alt="" onerror="this.remove()">
         <div class="slide-texto">
           <h2>Serviços de <em>Tecnologia</em></h2>
           <p>Suporte, redes, servidores e nuvem para sua empresa não parar.</p>
@@ -308,7 +331,7 @@
       <!-- Slide 4 -->
       <article class="slide slide-4">
         <div class="mosaico" aria-hidden="true"></div>
-        <img class="fundo" src="fotos/slide-4.jpeg" alt="" onerror="this.remove()">
+        <img class="fundo" src="fotos/slide-4.webp" alt="" onerror="this.remove()">
         <div class="slide-texto">
           <h2>Desenvolvimento <em>Web</em></h2>
           <p>Presença digital e sistemas feitos para o seu negócio.</p>
@@ -319,7 +342,7 @@
       <!-- Slide 5 -->
       <article class="slide slide-5">
         <div class="mosaico" aria-hidden="true"></div>
-        <img class="fundo" data-src="fotos/slide-5.webp" alt="" onerror="this.remove()">
+        <img class="fundo" src="fotos/slide-5.webp" alt="" onerror="this.remove()">
         <div class="slide-texto">
           <h2>Segurança <em>Eletrônica</em></h2>
           <p>Proteção patrimonial para empresas, indústrias e condomínios.</p>
@@ -330,7 +353,7 @@
       <!-- Slide 6 -->
       <article class="slide slide-6">
         <div class="mosaico" aria-hidden="true"></div>
-        <img class="fundo" data-src="fotos/slide-6.webp" alt="" onerror="this.remove()">
+        <img class="fundo" src="fotos/slide-6.webp" alt="" onerror="this.remove()">
         <div class="slide-texto">
           <h2>Energia e <em>Climatização</em></h2>
           <p>Fornecimento, instalação e manutenção para manter sua operação ligada.</p>
@@ -341,7 +364,7 @@
       <!-- Slide 7 -->
       <article class="slide slide-7">
         <div class="mosaico" aria-hidden="true"></div>
-        <img class="fundo" data-src="fotos/slide-7.webp" alt="" onerror="this.remove()">
+        <img class="fundo" src="fotos/slide-7.webp" alt="" onerror="this.remove()">
         <div class="slide-texto">
           <h2>Construção <em>Civil</em></h2>
           <p>Materiais e execução para obras residenciais, comerciais, industriais e públicas.</p>
@@ -366,7 +389,6 @@
           <ul>
             <li>
               <div class="card-foto">
-                <span>area1-01.webp</span>
                 <img src="fotos/area1-01.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Suprimentos de informática
@@ -374,7 +396,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area1-02.webp</span>
                 <img src="fotos/area1-02.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Notebooks, computadores e servidores
@@ -382,7 +403,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area1-03.webp</span>
                 <img src="fotos/area1-03.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Monitores, impressoras e acessórios
@@ -390,7 +410,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area1-04.webp</span>
                 <img src="fotos/area1-04.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Celulares, smartphones e tablets
@@ -398,7 +417,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area1-05.webp</span>
                 <img src="fotos/area1-05.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Equipamentos de rede e conectividade
@@ -406,7 +424,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area1-06.webp</span>
                 <img src="fotos/area1-06.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Telefonia IP e centrais telefônicas
@@ -414,7 +431,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area1-07.webp</span>
                 <img src="fotos/area1-07.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Ferramentas, cabos e conectores
@@ -433,7 +449,6 @@
           <ul>
             <li>
               <div class="card-foto">
-                <span>area2-01.webp</span>
                 <img src="fotos/area2-01.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Computadores desktop e mini PCs
@@ -441,7 +456,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area2-02.webp</span>
                 <img src="fotos/area2-02.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Notebooks e ultrabooks
@@ -449,15 +463,13 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area2-03.webp</span>
-                <img src="fotos/area2-03.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                <img src="fotos/area1-04.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Tablets e smartphones
               <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Tablets e smartphones.">Entrar em contato</a>
             </li>
             <li>
               <div class="card-foto">
-                <span>area2-04.webp</span>
                 <img src="fotos/area2-04.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Monitores e projetores
@@ -465,7 +477,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area2-05.webp</span>
                 <img src="fotos/area2-05.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Impressoras, multifuncionais e scanners
@@ -473,7 +484,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area2-06.webp</span>
                 <img src="fotos/area2-06.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Periféricos, headsets e dock stations
@@ -481,7 +491,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area2-07.webp</span>
                 <img src="fotos/area2-07.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Nobreaks e roteadores
@@ -949,6 +958,45 @@
     }, { threshold: [0, QUANTO_PRECISA_APARECER] });
 
     document.querySelectorAll('.esteira').forEach(e => observador.observe(e));
+
+    // ========== SETAS DOS CARROSSEIS DE SERVIÇO ==========
+    document.querySelectorAll('.esteira').forEach(esteira => {
+      const lista = esteira.querySelector('ul');
+      const controles = document.createElement('div');
+      controles.className = 'controles';
+      controles.innerHTML = `
+        <button type="button" aria-label="Serviços anteriores">←</button>
+        <button type="button" aria-label="Próximos serviços">→</button>`;
+      esteira.after(controles);
+
+      let restante = 0; // quanto ainda falta avançar (cliques seguidos se somam)
+
+      function passo() {
+        const animacao = lista.getAnimations()[0];
+        const volta = animacao.effect.getComputedTiming().duration;
+        const parte = Math.abs(restante) < 30 ? restante : restante * 0.15;
+        const tempo = Number(animacao.currentTime) + parte;
+        animacao.currentTime = ((tempo % volta) + volta) % volta;
+        restante -= parte;
+        if (restante !== 0) requestAnimationFrame(passo);
+      }
+
+      function mover(direcao) {
+        // Sem animação (movimento reduzido): rola a lista normalmente
+        if (!lista.getAnimations().length) {
+          const card = lista.querySelector('li').offsetWidth + 20;
+          esteira.scrollBy({ left: direcao * card, behavior: 'smooth' });
+          return;
+        }
+        const parado = restante === 0;
+        restante += direcao * SEGUNDOS_POR_CARD * 1000; // 1 card
+        if (parado) requestAnimationFrame(passo);
+      }
+
+      const [voltar, avancar] = controles.children;
+      voltar.onclick = () => mover(-1);
+      avancar.onclick = () => mover(1);
+    });
 
     // ========== MENU NO CELULAR ==========
     const menu = document.querySelector('nav');
