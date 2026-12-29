@@ -109,6 +109,8 @@
     .slide-3 { --tom: #5c3b16; }
     .slide-4 { --tom: #114b4f; }
     .slide-5 { --tom: #59402f; }
+    .slide-6 { --tom: #2c3a4a; }
+    .slide-7 { --tom: #3d4a2a; }
 
     .slide-texto { position: relative; z-index: 1; max-width: 860px; padding: 0 56px; }
     .slide-texto h2 { font-size: clamp(2rem, 6vw, 4.2rem); text-transform: uppercase; overflow-wrap: anywhere; }
@@ -216,6 +218,34 @@
     .foto { width: var(--tamanho-foto); height: var(--tamanho-foto); display: grid; place-items: center; overflow: hidden; border: 1px dashed #0006; font-size: 11px; color: #555; }
     .foto img { width: 100%; height: 100%; object-fit: cover; }
     .foto:has(img) { border: 0; }
+    .mini-fotos { border-top: 1px solid #0002; padding-top: 32px; }
+    .mini-fotos { border-top: 1px solid #0002; padding-top: 48px; padding-bottom: 48px; }
+
+    /* ========== IMAGENS ========== */
+    /* Slides do topo */
+    .fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .slide:has(.fundo[src])::after { background: #0c0e1399; } /* escurece a foto para o texto continuar legível */
+
+    /* Cards de serviço */
+    .area li { --respiro: 40px; padding: var(--respiro); }
+    .card-foto {
+      order: -1; /* foto acima do número */
+      position: relative;
+      aspect-ratio: 16 / 10;
+      margin: calc(-1 * var(--respiro)) calc(-1 * var(--respiro)) 0;
+      display: grid;
+      place-items: center;
+      background: #eceae5;
+      font-size: 13px;
+      font-weight: 400;
+      color: #555;
+    }
+    .card-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 800px) { .area li { --respiro: 24px; } }
+
+    /* Carrosseis de serviço começam parados e só giram quando aparecem na tela */
+    .esteira ul { animation-play-state: paused; }
+    .esteira.visivel:not(:hover):not(:active):not(:focus-within) ul { animation-play-state: running; }
   </style>
 </head>
 
@@ -245,9 +275,10 @@
       <!-- Slide 1 -->
       <article class="slide slide-1">
         <div class="mosaico" aria-hidden="true"></div>
+        <img class="fundo" src="fotos/slide-1.jpeg" alt="" onerror="this.remove()">
         <div class="slide-texto">
-          <h2>Tecnologia e <em>Infraestrutura de TI</em></h2>
-          <p>Suporte, redes, servidores e nuvem para sua empresa não parar.</p>
+          <h2>Comércio de <em>Tecnologia</em></h2>
+          <p>Equipamentos e suprimentos para a sua empresa.</p>
           <a class="botao" href="#area0">Saiba mais</a>
         </div>
       </article>
@@ -255,9 +286,10 @@
       <!-- Slide 2 -->
       <article class="slide slide-2">
         <div class="mosaico" aria-hidden="true"></div>
+        <img class="fundo" src="fotos/slide-2.jpeg" alt="" onerror="this.remove()">
         <div class="slide-texto">
-          <h2>Segurança <em>Eletrônica</em></h2>
-          <p>Proteção patrimonial para empresas, indústrias e condomínios.</p>
+          <h2>Locação e <em>Comodato</em></h2>
+          <p>Equipamentos de informática sem precisar comprar.</p>
           <a class="botao" href="#area1">Saiba mais</a>
         </div>
       </article>
@@ -265,9 +297,10 @@
       <!-- Slide 3 -->
       <article class="slide slide-3">
         <div class="mosaico" aria-hidden="true"></div>
+        <img class="fundo" src="fotos/slide-3.jpeg" alt="" onerror="this.remove()">
         <div class="slide-texto">
-          <h2>Energia e <em>Climatização</em></h2>
-          <p>Instalação e manutenção para manter sua operação ligada.</p>
+          <h2>Serviços de <em>Tecnologia</em></h2>
+          <p>Suporte, redes, servidores e nuvem para sua empresa não parar.</p>
           <a class="botao" href="#area2">Saiba mais</a>
         </div>
       </article>
@@ -275,6 +308,7 @@
       <!-- Slide 4 -->
       <article class="slide slide-4">
         <div class="mosaico" aria-hidden="true"></div>
+        <img class="fundo" src="fotos/slide-4.jpeg" alt="" onerror="this.remove()">
         <div class="slide-texto">
           <h2>Desenvolvimento <em>Web</em></h2>
           <p>Presença digital e sistemas feitos para o seu negócio.</p>
@@ -285,13 +319,35 @@
       <!-- Slide 5 -->
       <article class="slide slide-5">
         <div class="mosaico" aria-hidden="true"></div>
+        <img class="fundo" data-src="fotos/slide-5.webp" alt="" onerror="this.remove()">
         <div class="slide-texto">
-          <h2>Construção <em>Civil</em></h2>
-          <p>Materiais, engenharia e execução de obras e reformas.</p>
+          <h2>Segurança <em>Eletrônica</em></h2>
+          <p>Proteção patrimonial para empresas, indústrias e condomínios.</p>
           <a class="botao" href="#area4">Saiba mais</a>
         </div>
       </article>
 
+      <!-- Slide 6 -->
+      <article class="slide slide-6">
+        <div class="mosaico" aria-hidden="true"></div>
+        <img class="fundo" data-src="fotos/slide-6.webp" alt="" onerror="this.remove()">
+        <div class="slide-texto">
+          <h2>Energia e <em>Climatização</em></h2>
+          <p>Fornecimento, instalação e manutenção para manter sua operação ligada.</p>
+          <a class="botao" href="#area5">Saiba mais</a>
+        </div>
+      </article>
+
+      <!-- Slide 7 -->
+      <article class="slide slide-7">
+        <div class="mosaico" aria-hidden="true"></div>
+        <img class="fundo" data-src="fotos/slide-7.webp" alt="" onerror="this.remove()">
+        <div class="slide-texto">
+          <h2>Construção <em>Civil</em></h2>
+          <p>Materiais e execução para obras residenciais, comerciais, industriais e públicas.</p>
+          <a class="botao" href="#area6">Saiba mais</a>
+        </div>
+      </article>
       <button class="seta" id="anterior" type="button" aria-label="Anterior">←</button>
       <button class="seta" id="proximo" type="button" aria-label="Próximo">→</button>
       <div class="indicadores"></div>
@@ -301,110 +357,226 @@
     <div id="areas">
       <h2 class="so-leitor">Áreas de atuação</h2>
 
-      <!-- Área 1: Tecnologia e Infraestrutura de TI -->
+      <!-- Área 1: Comércio de Tecnologia -->
       <section class="area" id="area0">
-        <h3>Tecnologia e Infraestrutura de TI</h3>
-        <p>Suporte, redes, servidores e nuvem para sua empresa não parar.</p>
-        <a class="botao link-whatsapp" data-msg="Olá! Quero um orçamento de Tecnologia e Infraestrutura de TI.">Pedir orçamento</a>
+        <h3>Comércio de Tecnologia</h3>
+        <p>Equipamentos e suprimentos para a sua empresa.</p>
+        <a class="botao link-whatsapp" data-msg="Olá! Quero um orçamento de Comércio de Tecnologia.">Pedir orçamento</a>
         <div class="esteira">
           <ul>
             <li>
-              Suporte técnico e outsourcing de TI
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Suporte técnico e outsourcing de TI.">Entrar em contato</a>
+              <div class="card-foto">
+                <span>area1-01.webp</span>
+                <img src="fotos/area1-01.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Suprimentos de informática
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Suprimentos de informática.">Entrar em contato</a>
             </li>
             <li>
-              Redes, VoIP e centrais PABX IP
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Redes, VoIP e centrais PABX IP.">Entrar em contato</a>
+              <div class="card-foto">
+                <span>area1-02.webp</span>
+                <img src="fotos/area1-02.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Notebooks, computadores e servidores
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Notebooks, computadores e servidores.">Entrar em contato</a>
             </li>
             <li>
-              Servidores, virtualização e nuvem
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Servidores, virtualização e nuvem.">Entrar em contato</a>
+              <div class="card-foto">
+                <span>area1-03.webp</span>
+                <img src="fotos/area1-03.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Monitores, impressoras e acessórios
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Monitores, impressoras e acessórios.">Entrar em contato</a>
             </li>
             <li>
+              <div class="card-foto">
+                <span>area1-04.webp</span>
+                <img src="fotos/area1-04.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Celulares, smartphones e tablets
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Celulares, smartphones e tablets.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area1-05.webp</span>
+                <img src="fotos/area1-05.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Equipamentos de rede e conectividade
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Equipamentos de rede e conectividade.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area1-06.webp</span>
+                <img src="fotos/area1-06.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Telefonia IP e centrais telefônicas
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Telefonia IP e centrais telefônicas.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area1-07.webp</span>
+                <img src="fotos/area1-07.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Ferramentas, cabos e conectores
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Ferramentas, cabos e conectores.">Entrar em contato</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Área 2: Locação e Comodato -->
+      <section class="area" id="area1">
+        <h3>Locação e Comodato</h3>
+        <p>Equipamentos de informática sem precisar comprar.</p>
+        <a class="botao link-whatsapp" data-msg="Olá! Quero um orçamento de Locação e Comodato.">Pedir orçamento</a>
+        <div class="esteira">
+          <ul>
+            <li>
+              <div class="card-foto">
+                <span>area2-01.webp</span>
+                <img src="fotos/area2-01.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Computadores desktop e mini PCs
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Computadores desktop e mini PCs.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area2-02.webp</span>
+                <img src="fotos/area2-02.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Notebooks e ultrabooks
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Notebooks e ultrabooks.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area2-03.webp</span>
+                <img src="fotos/area2-03.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Tablets e smartphones
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Tablets e smartphones.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area2-04.webp</span>
+                <img src="fotos/area2-04.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Monitores e projetores
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Monitores e projetores.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area2-05.webp</span>
+                <img src="fotos/area2-05.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Impressoras, multifuncionais e scanners
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Impressoras, multifuncionais e scanners.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area2-06.webp</span>
+                <img src="fotos/area2-06.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Periféricos, headsets e dock stations
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Periféricos, headsets e dock stations.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area2-07.webp</span>
+                <img src="fotos/area2-07.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Nobreaks e roteadores
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Nobreaks e roteadores.">Entrar em contato</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Área 3: Prestação de Serviços de Tecnologia -->
+      <section class="area" id="area2">
+        <h3>Prestação de Serviços de Tecnologia</h3>
+        <p>Suporte, redes, servidores e nuvem para sua empresa não parar.</p>
+        <a class="botao link-whatsapp" data-msg="Olá! Quero um orçamento de Prestação de Serviços de Tecnologia.">Pedir orçamento</a>
+        <div class="esteira">
+          <ul>
+            <li>
+              <div class="card-foto">
+                <span>area3-01.webp</span>
+                <img src="fotos/area3-01.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Suporte técnico em informática
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Suporte técnico em informática.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area3-02.webp</span>
+                <img src="fotos/area3-02.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Manutenção de computadores e celulares
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Manutenção de computadores e celulares.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area3-03.webp</span>
+                <img src="fotos/area3-03.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Redes de dados e telecomunicações
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Redes de dados e telecomunicações.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area3-04.webp</span>
+                <img src="fotos/area3-04.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              VoIP e PABX IP
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: VoIP e PABX IP.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area3-05.webp</span>
+                <img src="fotos/area3-05.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Servidores e infraestrutura de TI
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Servidores e infraestrutura de TI.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area3-06.webp</span>
+                <img src="fotos/area3-06.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
               Backup e recuperação de desastres
               <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Backup e recuperação de desastres.">Entrar em contato</a>
             </li>
             <li>
-              Microsoft 365 e Google Workspace
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Microsoft 365 e Google Workspace.">Entrar em contato</a>
+              <div class="card-foto">
+                <span>area3-07.webp</span>
+                <img src="fotos/area3-07.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Nuvem, Microsoft 365 e Google Workspace
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Nuvem, Microsoft 365 e Google Workspace.">Entrar em contato</a>
             </li>
             <li>
+              <div class="card-foto">
+                <span>area3-08.webp</span>
+                <img src="fotos/area3-08.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Softwares e sistemas de gestão
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Softwares e sistemas de gestão.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area3-09.webp</span>
+                <img src="fotos/area3-09.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Consultoria e outsourcing de TI
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Consultoria e outsourcing de TI.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area3-10.webp</span>
+                <img src="fotos/area3-10.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
               Recuperação de dados, placas e Apple
               <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Recuperação de dados, placas e Apple.">Entrar em contato</a>
-            </li>
-            <li>
-              Venda de equipamentos de informática
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Venda de equipamentos de informática.">Entrar em contato</a>
-            </li>
-            <li>
-              Locação e comodato
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Locação e comodato.">Entrar em contato</a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Área 2: Segurança Eletrônica -->
-      <section class="area" id="area1">
-        <h3>Segurança Eletrônica</h3>
-        <p>Proteção patrimonial para empresas, indústrias e condomínios.</p>
-        <a class="botao link-whatsapp" data-msg="Olá! Quero um orçamento de Segurança Eletrônica.">Pedir orçamento</a>
-        <div class="esteira">
-          <ul>
-            <li>
-              CFTV e monitoramento remoto
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: CFTV e monitoramento remoto.">Entrar em contato</a>
-            </li>
-            <li>
-              Portaria remota e virtual
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Portaria remota e virtual.">Entrar em contato</a>
-            </li>
-            <li>
-              Biometria facial, QR Code e catracas
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Biometria facial, QR Code e catracas.">Entrar em contato</a>
-            </li>
-            <li>
-              Alarmes e barreiras perimetrais
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Alarmes e barreiras perimetrais.">Entrar em contato</a>
-            </li>
-            <li>
-              SPDA
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: SPDA.">Entrar em contato</a>
-            </li>
-            <li>
-              Detecção e combate a incêndio
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Detecção e combate a incêndio.">Entrar em contato</a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Área 3: Energia e Climatização -->
-      <section class="area" id="area2">
-        <h3>Energia e Climatização</h3>
-        <p>Instalação e manutenção para manter sua operação ligada.</p>
-        <a class="botao link-whatsapp" data-msg="Olá! Quero um orçamento de Energia e Climatização.">Pedir orçamento</a>
-        <div class="esteira">
-          <ul>
-            <li>
-              Nobreaks e bancos de baterias
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Nobreaks e bancos de baterias.">Entrar em contato</a>
-            </li>
-            <li>
-              Geradores de energia
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Geradores de energia.">Entrar em contato</a>
-            </li>
-            <li>
-              Elétrica de baixa tensão
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Elétrica de baixa tensão.">Entrar em contato</a>
-            </li>
-            <li>
-              Ar-condicionado e ventilação
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Ar-condicionado e ventilação.">Entrar em contato</a>
-            </li>
-            <li>
-              Contratos de manutenção preventiva
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Contratos de manutenção preventiva.">Entrar em contato</a>
             </li>
           </ul>
         </div>
@@ -418,64 +590,249 @@
         <div class="esteira">
           <ul>
             <li>
+              <div class="card-foto">
+                <span>area4-01.webp</span>
+                <img src="fotos/area4-01.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
               Sites institucionais
               <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Sites institucionais.">Entrar em contato</a>
             </li>
             <li>
+              <div class="card-foto">
+                <span>area4-02.webp</span>
+                <img src="fotos/area4-02.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
               Landing pages
               <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Landing pages.">Entrar em contato</a>
             </li>
             <li>
-              Lojas virtuais com Mercado Pago
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Lojas virtuais com Mercado Pago.">Entrar em contato</a>
+              <div class="card-foto">
+                <span>area4-03.webp</span>
+                <img src="fotos/area4-03.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Lojas virtuais
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Lojas virtuais.">Entrar em contato</a>
             </li>
             <li>
-              Sistemas web sob medida
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Sistemas web sob medida.">Entrar em contato</a>
+              <div class="card-foto">
+                <span>area4-04.webp</span>
+                <img src="fotos/area4-04.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Consultoria de perfil no Google
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Consultoria de perfil no Google.">Entrar em contato</a>
             </li>
             <li>
-              Perfil no Google (contratado à parte)
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Perfil no Google (contratado à parte).">Entrar em contato</a>
+              <div class="card-foto">
+                <span>area4-05.webp</span>
+                <img src="fotos/area4-05.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Sistemas web personalizados
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Sistemas web personalizados.">Entrar em contato</a>
             </li>
           </ul>
         </div>
       </section>
 
-      <!-- Área 5: Construção Civil -->
+      <!-- Área 5: Segurança Eletrônica e Controle de Acesso -->
       <section class="area" id="area4">
-        <h3>Construção Civil</h3>
-        <p>Materiais, engenharia e execução de obras e reformas.</p>
-        <a class="botao link-whatsapp" data-msg="Olá! Quero um orçamento de Construção Civil.">Pedir orçamento</a>
+        <h3>Segurança Eletrônica e Controle de Acesso</h3>
+        <p>Proteção patrimonial para empresas, indústrias e condomínios.</p>
+        <a class="botao link-whatsapp" data-msg="Olá! Quero um orçamento de Segurança Eletrônica e Controle de Acesso.">Pedir orçamento</a>
         <div class="esteira">
           <ul>
             <li>
-              Materiais de construção e acabamento
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Materiais de construção e acabamento.">Entrar em contato</a>
+              <div class="card-foto">
+                <span>area5-01.webp</span>
+                <img src="fotos/area5-01.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              CFTV e monitoramento
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: CFTV e monitoramento.">Entrar em contato</a>
             </li>
             <li>
+              <div class="card-foto">
+                <span>area5-02.webp</span>
+                <img src="fotos/area5-02.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Portaria remota e virtual
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Portaria remota e virtual.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area5-03.webp</span>
+                <img src="fotos/area5-03.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Controle de acesso de pessoas e veículos
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Controle de acesso de pessoas e veículos.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area5-04.webp</span>
+                <img src="fotos/area5-04.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Alarmes e proteção perimetral
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Alarmes e proteção perimetral.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area5-05.webp</span>
+                <img src="fotos/area5-05.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              SPDA
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: SPDA.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area5-06.webp</span>
+                <img src="fotos/area5-06.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Detecção e combate a incêndio
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Detecção e combate a incêndio.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area5-07.webp</span>
+                <img src="fotos/area5-07.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Venda de equipamentos de segurança
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Venda de equipamentos de segurança.">Entrar em contato</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Área 6: Energia, Climatização e Engenharia -->
+      <section class="area" id="area5">
+        <h3>Energia, Climatização e Engenharia</h3>
+        <p>Fornecimento, instalação e manutenção para manter sua operação ligada.</p>
+        <a class="botao link-whatsapp" data-msg="Olá! Quero um orçamento de Energia, Climatização e Engenharia.">Pedir orçamento</a>
+        <div class="esteira">
+          <ul>
+            <li>
+              <div class="card-foto">
+                <span>area6-01.webp</span>
+                <img src="fotos/area6-01.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Nobreaks, estabilizadores e baterias
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Nobreaks, estabilizadores e baterias.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area6-02.webp</span>
+                <img src="fotos/area6-02.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Geradores de energia
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Geradores de energia.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area6-03.webp</span>
+                <img src="fotos/area6-03.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Ar-condicionado e climatização
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Ar-condicionado e climatização.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area6-04.webp</span>
+                <img src="fotos/area6-04.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Materiais elétricos e de automação
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Materiais elétricos e de automação.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area6-05.webp</span>
+                <img src="fotos/area6-05.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Elétrica de baixa tensão
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Elétrica de baixa tensão.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area6-06.webp</span>
+                <img src="fotos/area6-06.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Projetos, laudos e pareceres técnicos
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Projetos, laudos e pareceres técnicos.">Entrar em contato</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Área 7: Construção Civil e Materiais -->
+      <section class="area" id="area6">
+        <h3>Construção Civil e Materiais</h3>
+        <p>Materiais e execução para obras residenciais, comerciais, industriais e públicas.</p>
+        <a class="botao link-whatsapp" data-msg="Olá! Quero um orçamento de Construção Civil e Materiais.">Pedir orçamento</a>
+        <div class="esteira">
+          <ul>
+            <li>
+              <div class="card-foto">
+                <span>area7-01.webp</span>
+                <img src="fotos/area7-01.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Materiais de construção
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Materiais de construção.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area7-02.webp</span>
+                <img src="fotos/area7-02.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Materiais hidráulicos e sanitários
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Materiais hidráulicos e sanitários.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area7-03.webp</span>
+                <img src="fotos/area7-03.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Pisos, tintas e acabamentos
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Pisos, tintas e acabamentos.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area7-04.webp</span>
+                <img src="fotos/area7-04.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Esquadrias, portas e janelas
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Esquadrias, portas e janelas.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area7-05.webp</span>
+                <img src="fotos/area7-05.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              EPIs e EPCs
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: EPIs e EPCs.">Entrar em contato</a>
+            </li>
+            <li>
+              <div class="card-foto">
+                <span>area7-06.webp</span>
+                <img src="fotos/area7-06.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
               Obras e reformas
               <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Obras e reformas.">Entrar em contato</a>
             </li>
             <li>
-              Instalações elétricas e hidráulicas
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Instalações elétricas e hidráulicas.">Entrar em contato</a>
+              <div class="card-foto">
+                <span>area7-07.webp</span>
+                <img src="fotos/area7-07.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Manutenção predial e industrial
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Manutenção predial e industrial.">Entrar em contato</a>
             </li>
             <li>
-              Projetos, laudos e pareceres
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Projetos, laudos e pareceres.">Entrar em contato</a>
-            </li>
-            <li>
-              Gerenciamento e fiscalização
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Gerenciamento e fiscalização.">Entrar em contato</a>
-            </li>
-            <li>
-              EPIs e EPCs
-              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: EPIs e EPCs.">Entrar em contato</a>
+              <div class="card-foto">
+                <span>area7-08.webp</span>
+                <img src="fotos/area7-08.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+              </div>
+              Gerenciamento e fiscalização de obras
+              <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON e quero saber mais sobre: Gerenciamento e fiscalização de obras.">Entrar em contato</a>
             </li>
           </ul>
         </div>
       </section>
-
     </div>
 
     <!-- ==================== PARCEIRO JURÍDICO ==================== -->
@@ -532,6 +889,12 @@
       atual = (indice + slides.length) % slides.length;
       const entrando = slides[atual];
 
+      // Carrega só a foto do slide atual e a dos vizinhos
+      [-1, 0, 1].forEach(passo => {
+        const foto = slides[(atual + passo + slides.length) % slides.length].querySelector('.fundo[data-src]');
+        if (foto) { foto.src = foto.dataset.src; foto.removeAttribute('data-src'); }
+      });
+
       slides.forEach(s => s.classList.toggle('ativo', s === entrando));
       [...indicadores.children].forEach((b, i) => b.classList.toggle('ativo', i === atual));
 
@@ -577,6 +940,15 @@
       });
       lista.style.setProperty('--duracao', `${itens.length * SEGUNDOS_POR_CARD}s`);
     });
+
+    // ========== CADA CARROSSEL GIRA SÓ QUANDO APARECE ==========
+    const QUANTO_PRECISA_APARECER = 0.3; // 0.3 = 30% do carrossel visível
+
+    const observador = new IntersectionObserver(entradas => {
+      entradas.forEach(e => e.target.classList.toggle('visivel', e.intersectionRatio >= QUANTO_PRECISA_APARECER));
+    }, { threshold: [0, QUANTO_PRECISA_APARECER] });
+
+    document.querySelectorAll('.esteira').forEach(e => observador.observe(e));
 
     // ========== MENU NO CELULAR ==========
     const menu = document.querySelector('nav');
