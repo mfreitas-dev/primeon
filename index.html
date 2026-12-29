@@ -214,7 +214,7 @@
 
     /* ========== MINI FOTOS ========== */
     .juridico { padding-bottom: 32px; }
-    .mini-fotos { --tamanho-foto: 64px; display: flex; justify-content: center; gap: 16px; padding: 0 16px 64px; }
+    .mini-fotos { --tamanho-foto: 110px; display: flex; justify-content: center; gap: 16px; padding: 0 16px 64px; }
     .foto { width: var(--tamanho-foto); height: var(--tamanho-foto); display: grid; place-items: center; overflow: hidden; border: 1px dashed #0006; font-size: 11px; color: #555; }
     .foto img { width: 100%; height: 100%; object-fit: cover; }
     .foto:has(img) { border: 0; }
@@ -248,7 +248,7 @@
     .esteira.visivel:not(:hover):not(:active):not(:focus-within) ul { animation-play-state: running; }
 
     /* ========== SETAS DO CARROSSEL PRINCIPAL ========== */
-    .seta { width: 46px; height: 110px; top: calc(50% - 55px); border-radius: 14px; }
+    .seta { width: 50px; height: 50px; top: calc(50% - 55px); border-radius: 14px; }
 
     /* ========== SETAS DOS CARROSSEIS DE SERVIÇO ========== */
     .controles { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
@@ -269,6 +269,33 @@
     }
     .card-foto img { opacity: var(--opacidade-foto); }
     .card-foto span { padding: 10px 12px; } /* nome do arquivo, só aparece sem a foto */
+
+    /* ========== BOTÕES DE CONTATO DO RODAPÉ ========== */
+    footer { padding-bottom: 0; }
+    .contatos { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .botao-contato { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 210px; border-radius: 10px; }
+    .botao-zap { background: #25d366; color: #06200f; }
+    .botao-zap i { font-size: 22px; }
+
+    /* ========== ASSINATURA MCODEON ========== */
+    .assinatura {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 56px -20px 0; /* ocupa a largura toda do rodapé */
+      padding: 14px 90px;   /* espaço para o botão flutuante não cobrir */
+      background: #000;     /* mesmo preto do fundo do logo */
+      color: #b5b5b5;
+      font-size: 13px;
+    }
+    .assinatura a { display: block; }
+    .assinatura img { display: block; width: 130px; height: 74px; object-fit: cover; } /* corta a sobra preta do logo */
+
+    /* Assinatura compacta, no mesmo estilo dos botões */
+    footer { padding-bottom: 20px; } /* espaço para o botão flutuante não cobrir */
+    .assinatura { width: fit-content; margin: 40px auto 0px; padding: 4px 14px; gap: 8px; border-radius: 10px; font-size: 12px; }
+    .assinatura img { width: 74px; height: 42px; }
   </style>
 </head>
 
@@ -629,7 +656,6 @@
           <ul>
             <li>
               <div class="card-foto">
-                <span>area5-01.webp</span>
                 <img src="fotos/area5-01.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               CFTV e monitoramento
@@ -637,7 +663,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area5-02.webp</span>
                 <img src="fotos/area5-02.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Portaria remota e virtual
@@ -645,7 +670,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area5-03.webp</span>
                 <img src="fotos/area5-03.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Controle de acesso de pessoas e veículos
@@ -653,7 +677,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area5-04.webp</span>
                 <img src="fotos/area5-04.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Alarmes e proteção perimetral
@@ -661,7 +684,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area5-05.webp</span>
                 <img src="fotos/area5-05.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               SPDA
@@ -669,7 +691,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area5-06.webp</span>
                 <img src="fotos/area5-06.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Detecção e combate a incêndio
@@ -677,7 +698,6 @@
             </li>
             <li>
               <div class="card-foto">
-                <span>area5-07.webp</span>
                 <img src="fotos/area5-07.webp" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
               </div>
               Venda de equipamentos de segurança
@@ -831,10 +851,11 @@
     <!-- ==================== MINI FOTOS ==================== -->
     <!-- Para usar uma foto, troque o texto do slot por: <img src="fotos/foto1.jpg" alt="Descrição da foto"> -->
     <section class="mini-fotos" aria-label="Fotos">
-      <div class="foto">Foto 1</div>
-      <div class="foto">Foto 2</div>
-      <div class="foto">Foto 3</div>
-      <div class="foto">Foto 4</div>
+      <div class="foto"><img src="fotos/MCODEON.webp" alt="EMPRESA PARCEIRA"></div>
+      <div class="foto"><img src="fotos/Freire & Freire.webp" alt="EMPRESA PARCEIRA"></div>
+      <div class="foto"><img src="fotos/FFERREIRA.webp" alt="EMPRESA PARCEIRA"></div>
+      <div class="foto"><img src="fotos/GRUPO AJUTEC.webp" alt="EMPRESA PARCEIRA"></div>
+      <div class="foto"><img src="fotos/GRUPO AJUTEC.webp" alt="EMPRESA PARCEIRA"></div>
     </section>
   </main>
 
@@ -842,7 +863,27 @@
   <footer id="contato">
     <img id="logo-rodape" alt="PRIMEON Soluções Integradas">
     <p>PRIMEON Soluções Integradas LTDA</p>
-    <a class="botao link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON.">Fale conosco</a>
+    <p>CNPJ: 00.000.000/0000-00</p>
+    <p>CONTATO@EMAIL.COM</p>
+
+    <div class="contatos">
+      <!-- Botão de e-mail: troque o endereço aqui e no parágrafo acima -->
+      <a class="botao botao-contato" href="mailto:CONTATO@EMAIL.COM?subject=Contato%20pelo%20site">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+        Fale conosco
+      </a>
+      <a class="botao botao-contato botao-zap link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON.">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        Fale conosco
+      </a>
+    </div>
+
+    <div class="assinatura">
+      <span>Desenvolvido por</span>
+      <a href="https://mcodeon.com.br" target="_blank" rel="noopener">
+        <img id="fotodev" src="fotos/MCODEON.webp" alt="MCODEON, desenvolvimento de sites">
+      </a>
+    </div>
   </footer>
 
   <a class="whatsapp-flutuante link-whatsapp" data-msg="Olá! Vim pelo site da PRIMEON." aria-label="Falar no WhatsApp">
@@ -911,7 +952,7 @@
     mostrarSlide(0, 1);
 
     // ========== CARROSSEL INFINITO DE SERVIÇOS ==========
-    const SEGUNDOS_POR_CARD = 7; // aumente para rodar mais devagar
+    const SEGUNDOS_POR_CARD = 9; // aumente para rodar mais devagar
 
     document.querySelectorAll('.esteira ul').forEach(lista => {
       const itens = [...lista.children];
