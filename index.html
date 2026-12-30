@@ -329,6 +329,59 @@
     [data-tema="escuro"] .card-foto { color: #aaa; }
     [data-tema="escuro"] .whatsapp-flutuante { color: #fff; }
     [data-tema="escuro"] .assinatura { border: 1px solid #fff3; }
+
+    .mini-fotos {
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 800px) {
+      .mini-fotos {
+        gap: 20px 16px;
+        --tamanho-foto: 96px;
+      }
+    }
+
+    /* ========== INDICADORES DOS CARROSSEIS (MOBILE) ========== */
+.esteira-pontos {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .area ul {
+    position: relative; /* garante offsetLeft exato em relação ao ul */
+  }
+
+  .esteira-pontos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .esteira-pontos button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #0003;
+    transition: width .25s, background .25s;
+  }
+
+  .esteira-pontos button.ativo {
+    width: 24px;
+    background: var(--dourado);
+  }
+
+  [data-tema="escuro"] .esteira-pontos button {
+    background: #fff4;
+  }
+
+  [data-tema="escuro"] .esteira-pontos button.ativo {
+    background: var(--dourado);
+  }
+}
   </style>
 </head>
 
